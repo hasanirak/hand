@@ -852,16 +852,35 @@
         }
 
         /* ================= AUTH & ROLES ================= */
-        function handleAuthLogin(e) {
-            e.preventDefault(); const pass = document.getElementById('auth-pass-input').value; const btn = e.target.querySelector('button[type="submit"]'); const ogHtml = btn.innerHTML;
+        async function handleAuthLogin(e) {
+            e.preventDefault();
+            const input = document.getElementById('auth-pass-input');
+            const btn = e.currentTarget.querySelector('button[type="submit"]');
+            if (btn.disabled) return;
+            const pass = input.value;
+            const original = btn.innerHTML;
+            btn.disabled = true;
             btn.innerHTML = '<div class="loader"></div>';
-            setTimeout(() => {
-                if (pass === 'admin123' || pass === 'admin') { loginSuccess('المدير العام', 'admin'); } 
-                else if (pass === 'entry123') { loginSuccess('مُدخل بيانات', 'entry'); } 
-                else { showToast('كلمة المرور غير صحيحة، الوصول مرفوض.', 'error'); btn.innerHTML = ogHtml; }
-            }, 800); 
+            try {
+                const encoder = new TextEncoder();
+                const key = await crypto.subtle.importKey('raw', encoder.encode(pass), 'PBKDF2', false, ['deriveBits']);
+                const salt = Uint8Array.from('b387a12c043e4271ae5f2fe91d08b421c0314740979aa3a2'.match(/../g), v => parseInt(v, 16));
+                const derived = new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'}, key, 256));
+                const expected = Uint8Array.from('56380bfa3e873f1a58d2c64e035edbf074439f0623e20f31adab4c59b63547ad'.match(/../g), v => parseInt(v, 16));
+                let diff = 0;
+                for (let i = 0; i < expected.length; i++) diff |= derived[i] ^ expected[i];
+                if (diff === 0) {
+                    input.value = '';
+                    loginSuccess('المدير العام', 'admin');
+                } else { showToast('كلمة المرور غير صحيحة، الوصول مرفوض.', 'error'); }
+            } catch (error) {
+                showToast('تعذر تسجيل الدخول. افتح الموقع عبر رابط HTTPS وحاول مرة أخرى.', 'error');
+            } finally {
+                btn.innerHTML = original;
+                btn.disabled = false;
+            }
         }
-        
+
         function loginSuccess(roleName, role) {
             currentUserRole = role; resetAutoLock();
             document.getElementById('auth-screen').classList.add('opacity-0', 'pointer-events-none');
@@ -1353,4 +1372,4 @@
         }
     </script>
 </body>
-</html>
+            </html>
