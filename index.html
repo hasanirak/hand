@@ -2,8 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>المنظومة الانتخابية الذكية | الإصدار الاحترافي V3.5</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3Cpath fill='%231d4ed8' d='M96 80c0-26.5 21.5-48 48-48h288c26.5 0 48 21.5 48 48v304l96 96H0l96-96V80zm144 48c-8.8 0-16 7.2-16 16v48c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16v-48c0-8.8-7.2-16-16-16h-48z'/%3E%3C/svg%3E">
+    <meta name="description" content="المنظومة الانتخابية الذكية V3.5: إدارة المراكز الانتخابية والناخبين والمرتكزات والمراقبين مع تقارير وتحليلات.">
     
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Alexandria:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -29,8 +31,8 @@
                         display: ['Alexandria', 'sans-serif']
                     },
                     colors: {
-                        brand: { 50: '#f0fdfa', 100: '#ccfbf1', 200: '#99f6e4', 300: '#5eead4', 400: '#2dd4bf', 500: '#0d9488', 600: '#0f766e', 700: '#115e59', 800: '#134e4a', 900: '#042f2e', 950: '#021c1c' },
-                        accent: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' }
+                        brand: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa', 500: '#2563eb', 600: '#1d4ed8', 700: '#1e40af', 800: '#1e3a8a', 900: '#172554', 950: '#0a1428' },
+                        accent: { 50: '#fffbeb', 100: '#fef3c7', 500: '#f59e0b', 600: '#d97706', 700: '#b45309' }
                     },
                     boxShadow: { 
                         'soft': '0 4px 20px -2px rgba(0,0,0,0.03)', 
@@ -75,9 +77,13 @@
             border-right: 1px solid rgba(255, 255, 255, 0.9);
         }
 
-        .login-mesh { background-color: #020617; background-image: radial-gradient(at 0% 0%, rgba(15, 118, 110, 0.4) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(79, 70, 229, 0.4) 0, transparent 50%), radial-gradient(at 50% 50%, rgba(225, 29, 72, 0.2) 0, transparent 50%); animation: breathe 15s ease-in-out infinite alternate; }
+        .login-mesh { background-color: #040b1e; background-image: radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.45) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(217, 119, 6, 0.3) 0, transparent 50%), radial-gradient(at 50% 50%, rgba(37, 99, 235, 0.18) 0, transparent 55%); animation: breathe 15s ease-in-out infinite alternate; }
         @keyframes breathe { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
         
+        /* First-sync overlay progress */
+        .sync-progress { animation: syncslide 1.2s ease-in-out infinite; }
+        @keyframes syncslide { 0% { transform: translateX(320%); } 100% { transform: translateX(-320%); } }
+
         /* Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; } ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         .custom-scrollbar::-webkit-scrollbar { width: 4px; }
@@ -90,12 +96,12 @@
         
         .tab-pane { display: none; } .tab-pane.active { display: block; animation: slideUp 0.4s forwards; }
         .loader { border: 3px solid rgba(255,255,255,0.3); border-radius: 50%; border-top: 3px solid white; width: 20px; height: 20px; animation: spin 1s linear infinite; }
-        .loader-dark { border-color: #e2e8f0; border-top-color: #0d9488; }
+        .loader-dark { border-color: #e2e8f0; border-top-color: #1d4ed8; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         /* Floating Nav Items */
         .nav-item { position: relative; overflow: hidden; margin: 0.25rem 0.75rem; border-radius: 1rem; }
-        .nav-item::before { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 4px; background: #0d9488; transform: scaleY(0); transition: transform 0.3s ease; border-radius: 4px; }
+        .nav-item::before { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 4px; background: #1d4ed8; transform: scaleY(0); transition: transform 0.3s ease; border-radius: 4px; }
         .nav-item.active::before { transform: scaleY(1); }
         .nav-item.active { background: white; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid rgba(13, 148, 136, 0.1); }
 
@@ -103,7 +109,7 @@
         tbody tr { transition: all 0.2s ease; border-bottom: 1px solid #f1f5f9; }
         tbody tr:hover { background-color: rgba(255, 255, 255, 0.9); transform: translateY(-1px) scale(1.002); box-shadow: 0 4px 15px rgba(0,0,0,0.04); z-index: 10; position: relative; border-radius: 8px; }
         .clickable-data { cursor: pointer; position: relative; display: inline-block; padding: 2px 6px; border-radius: 6px; transition: all 0.2s; }
-        .clickable-data:hover { background: #f1f5f9; color: #0d9488; }
+        .clickable-data:hover { background: #f1f5f9; color: #1d4ed8; }
         .clickable-data:hover::after { content: 'نسخ'; position: absolute; top: -25px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; font-size: 10px; padding: 3px 8px; border-radius: 6px; z-index: 20; pointer-events: none; white-space: nowrap; box-shadow: 0 2px 5px rgba(0,0,0,0.2);}
         
         .highlight { background-color: #fef08a; padding: 0 4px; border-radius: 4px; font-weight: 900; color: #854d0e; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
@@ -116,36 +122,81 @@
             .glass-panel { box-shadow: none; border: 1px solid #e2e8f0; background: white; }
             .print-badge, .print-receipt { display: block !important; background: #fff; page-break-after: always; margin: 20px auto; }
             .print-badge { width: 8.5cm; height: 5.5cm; border: 2px solid #0f172a; border-radius: 12px; padding: 15px; position: relative; overflow: hidden; }
-            .print-badge::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 12px; background: #0d9488; }
+            .print-badge::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 12px; background: #1d4ed8; }
             .print-receipt { width: 10cm; border: 1px dashed #64748b; border-radius: 8px; padding: 20px; font-family: 'Tajawal', sans-serif; }
         }
     </style>
-</head>
+<style>body {background:#edf2f9;background-image:none}
+:focus-visible{outline:2px solid #1d4ed8;outline-offset:3px}
+#auth-screen :focus-visible{outline-color:#93c5fd}
+#app-wrapper header{background:#fff;border-color:#e5eaf4}
+#sidebar{background:#101c36;border:1px solid #1f3155;color:#e8eefc}
+#sidebar>div:first-child{background:#152747;border-color:#334766}
+#sidebar>div:first-child h2{color:white}
+#sidebar>div:first-child p{color:#a5bfff}
+#sidebar nav>p{color:#b7c5df;font-size:11px}
+#sidebar nav a{color:#e0e9fa;margin:.14rem .65rem;border-radius:11px;padding-block:.72rem}
+#sidebar nav a:hover,#sidebar nav a.active{background:#233a60;color:#fff;border-color:#406098;box-shadow:none}
+#sidebar nav a.active:before{background:#e9b867}
+#sidebar nav a>div{color:#a8c5ff}
+#sidebar>div:last-child{border-color:#334766;background:#172844;background-image:none;color:#f1f5ff}
+#sidebar>div:last-child p{color:#e0e9fa}
+#sidebar>div:last-child>div:first-child{display:none}
+#dashboard>.grid:first-child>.glass-panel{background:white;border-color:#e3eaf5;box-shadow:0 8px 25px #1b396511}
+#dashboard>.grid:first-child>.glass-panel:hover{transform:translateY(-2px)}
+.tab-pane .glass-panel{border-color:#e3eaf5}
+.tab-pane table{background:#fff}
+.tab-pane thead{background:#ecf1f9}
+.tab-pane tbody tr:nth-child(even){background:#f8faff}
+.tab-pane tbody tr:hover{background:#eef4ff;transform:none;box-shadow:none}
+.tab-pane th{color:#334764}
+#app-wrapper .tab-pane:not(#dashboard){padding-bottom:24px}
+.demo-label{display:inline-block;color:#62451d;background:#fff0cc;border:1px solid #f2d78a;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800}
+@media(max-width:767px){#auth-screen{align-items:safe center}#auth-screen ul{display:none}#app-wrapper header{gap:10px;padding-inline:12px}#page-title{font-size:clamp(14px,4.2vw,20px)}#dashboard>.grid:first-child>.glass-panel{padding:14px}#dashboard>.grid:first-child>.glass-panel .text-3xl{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+@media(min-width:1024px){.tab-pane table{min-width:100%;table-layout:auto}.tab-pane th,.tab-pane td{padding-inline:.55rem}}
+#sync-overlay{background:#f3f6fc}
+</style></head>
 <body class="text-slate-800 antialiased flex flex-col md:flex-row h-screen selection:bg-brand-200 selection:text-brand-900" onmousemove="resetAutoLock()" onkeydown="resetAutoLock()">
 
     <!-- Auth Screen -->
-    <div id="auth-screen" class="fixed inset-0 z-[1000] login-mesh flex items-center justify-center p-4 overflow-hidden relative transition-opacity duration-700">
+    <div id="auth-screen" class="fixed inset-0 z-[1000] login-mesh flex items-center justify-center p-4 overflow-y-auto transition-opacity duration-700">
         <div class="absolute top-1/4 -left-10 w-96 h-96 bg-brand-600 rounded-full mix-blend-screen filter blur-[150px] opacity-50 animate-blob"></div>
         <div class="absolute bottom-1/4 -right-10 w-96 h-96 bg-accent-600 rounded-full mix-blend-screen filter blur-[150px] opacity-50 animate-blob animation-delay-2000"></div>
 
-        <div class="w-full max-w-md bg-slate-900/40 backdrop-blur-2xl rounded-[2.5rem] p-10 shadow-2xl relative z-10 border border-slate-700/50 text-center transform transition-transform hover:scale-[1.02] duration-500">
-            <div class="w-24 h-24 bg-gradient-to-br from-brand-400 to-brand-600 rounded-3xl flex items-center justify-center text-white text-5xl mx-auto shadow-lg shadow-brand-500/40 mb-8 transform -rotate-3 hover:rotate-0 transition-transform duration-300 border border-white/20"><i class="fas fa-vote-yea"></i></div>
-            <h2 class="text-3xl font-display font-black text-white tracking-tight mb-2 drop-shadow-md">المنظومة الاحترافية</h2>
-            <p class="text-brand-200 text-sm mb-8 font-medium flex items-center justify-center gap-2"><span>V3.5 Premium</span><span class="w-1.5 h-1.5 bg-brand-300 rounded-full"></span><span>إدارة البيانات الانتخابية</span></p>
-
-            <form onsubmit="handleAuthLogin(event)" class="space-y-5">
+        <div class="w-full max-w-4xl bg-slate-900/40 backdrop-blur-2xl rounded-[2.5rem] shadow-2xl relative z-10 border border-slate-700/50 overflow-hidden flex flex-col md:flex-row">
+            <div class="md:w-1/2 p-6 md:p-10 flex flex-col justify-center gap-7 bg-gradient-to-br from-brand-800/50 via-slate-900/20 to-transparent border-b md:border-b-0 md:border-l border-slate-700/40">
+                <div class="w-20 h-20 bg-gradient-to-br from-brand-400 to-brand-600 rounded-3xl flex items-center justify-center text-white text-4xl shadow-lg shadow-brand-500/40 transform -rotate-3 border border-white/20"><i class="fas fa-vote-yea"></i></div>
+                <div>
+                    <h2 class="text-3xl font-display font-black text-white tracking-tight mb-2 drop-shadow-md">المنظومة الانتخابية الذكية</h2>
+                    <p class="text-brand-200 text-sm font-medium flex items-center gap-2"><span>V3.5 Premium</span><span class="w-1.5 h-1.5 bg-brand-300 rounded-full"></span><span>إدارة البيانات الانتخابية</span></p>
+                </div>
+                <ul class="space-y-3.5 text-slate-300 text-sm font-bold">
+                    <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-xl bg-brand-500/20 text-brand-300 flex items-center justify-center flex-shrink-0 border border-brand-500/30"><i class="fas fa-building"></i></span>إدارة المراكز الانتخابية وسجلات الناخبين</li>
+                    <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-xl bg-brand-500/20 text-brand-300 flex items-center justify-center flex-shrink-0 border border-brand-500/30"><i class="fas fa-sitemap"></i></span>تتبع المرتكزات التنظيمية وفريق المراقبة</li>
+                    <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-xl bg-accent-500/20 text-accent-500 flex items-center justify-center flex-shrink-0 border border-accent-500/30"><i class="fas fa-brain"></i></span>تقارير وتحليلات ذكية لحظة بلحظة</li>
+                </ul>
+                <div class="flex items-center gap-4 text-slate-400 text-xs font-medium">
+                    <span class="flex items-center gap-1.5"><i class="fas fa-shield-alt text-brand-400"></i> قفل تلقائي</span>
+                    <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+                    <span class="flex items-center gap-1.5"><i class="fas fa-cloud text-brand-400"></i> مزامنة البيانات</span>
+                    <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+                    <span class="flex items-center gap-1.5"><i class="fas fa-lock text-accent-500"></i> لوحة إدارة</span>
+                </div>
+            </div>
+            <div class="md:w-1/2 p-6 md:p-10 flex flex-col justify-center text-center">
+                <h3 class="text-xl font-display font-black text-white mb-1">تسجيل الدخول</h3>
+                <p class="text-slate-400 text-xs font-bold mb-7">أدخل كلمة المرور للمتابعة إلى لوحة القيادة</p>
+                <form onsubmit="handleAuthLogin(event)" class="space-y-5">
                 <div class="relative group">
-                    <input type="password" id="auth-pass-input" class="w-full pl-12 pr-6 py-4 rounded-2xl border border-slate-600/50 bg-slate-800/80 focus:bg-slate-900 focus:border-brand-400 focus:ring-2 focus:ring-brand-400/50 outline-none text-center tracking-widest font-mono text-xl text-white placeholder-slate-500 transition-all shadow-inner" placeholder="كلمة المرور" required>
+                    <input type="password" aria-label="كلمة المرور" id="auth-pass-input" class="w-full pl-12 pr-6 py-4 rounded-2xl border border-slate-600/50 bg-slate-800/80 focus:bg-slate-900 focus:border-brand-400 focus:ring-2 focus:ring-brand-400/50 outline-none text-center tracking-widest font-mono text-xl text-white placeholder-slate-500 transition-all shadow-inner" placeholder="كلمة المرور" required>
                     <i class="fas fa-key absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-brand-400 transition-colors"></i>
                 </div>
                 <button type="submit" class="w-full bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-bold py-4 rounded-2xl shadow-[0_0_20px_rgba(13,148,136,0.3)] hover:shadow-[0_0_30px_rgba(13,148,136,0.5)] transition-all active:scale-95 flex items-center justify-center gap-3 text-lg group border border-white/10">
                     تسجيل الدخول <i class="fas fa-sign-in-alt group-hover:-translate-x-1 transition-transform"></i>
                 </button>
-            </form>
-            <div class="mt-8 flex items-center justify-center gap-4 text-slate-400 text-xs font-medium">
-                <span class="flex items-center gap-1.5"><i class="fas fa-shield-alt text-brand-400"></i> قفل تلقائي</span>
-                <span class="w-1 h-1 rounded-full bg-slate-600"></span>
-                <span class="flex items-center gap-1.5"><i class="fas fa-cloud text-brand-400"></i> مزامنة ذكية خفية</span>
+                </form>
+                <p class="mt-7 text-slate-500 text-[11px] font-medium">دخولك مسجّل ضمن سجل عمليات المنظومة</p>
             </div>
         </div>
     </div>
@@ -191,7 +242,7 @@
                         <p id="user-role-name" class="text-sm font-black text-slate-800">المدير العام</p>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
-                            <p class="text-[10px] text-slate-500 font-bold">متصل وآمن</p>
+                            <p class="text-[10px] text-slate-500 font-bold">واجهة الإدارة</p>
                         </div>
                     </div>
                 </div>
@@ -285,7 +336,7 @@
                             <div class="absolute right-0 top-0 w-40 h-40 bg-gradient-to-bl from-brand-100 to-transparent rounded-bl-full -z-10 opacity-60"></div>
                             <div class="flex justify-between items-start mb-2">
                                 <div>
-                                    <h3 class="font-display font-black text-slate-800 text-lg">مؤشر الإنجاز الكلي الموجه</h3>
+                                    <h3 class="font-display font-black text-slate-800 text-lg">التقدم نحو الهدف</h3>
                                     <p class="text-sm text-slate-500 font-medium mb-6">حساب الإنجاز بناءً على الهدف الاستراتيجي المحدد في إعدادات المنظومة.</p>
                                 </div>
                                 <button onclick="toggleSettingsModal()" class="text-xs bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 px-4 py-2 rounded-xl font-bold transition-colors shadow-sm"><i class="fas fa-sliders-h mr-1"></i> الهدف</button>
@@ -604,7 +655,7 @@
                     .form-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(1, minmax(0, 1fr)); }
                     @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
                     .form-input { width: 100%; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.875rem 1rem; font-size: 0.875rem; outline: none; transition: all 0.2s; background: #f8fafc; color: #334155; font-weight: 700; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); }
-                    .form-input:focus { background: #ffffff; border-color: #0d9488; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02), 0 0 0 3px rgba(13, 148, 136, 0.15); }
+                    .form-input:focus { background: #ffffff; border-color: #1d4ed8; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02), 0 0 0 3px rgba(29, 78, 216, 0.15); }
                     .form-label { display: block; font-size: 0.75rem; font-weight: 900; color: #475569; margin-bottom: 0.5rem; }
                     .form-btn { width: 100%; color: white; font-weight: 900; padding: 1rem; border-radius: 0.75rem; margin-top: 1.5rem; font-size: 1rem; transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 0.5rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
                     .form-btn:active { transform: scale(0.98); }
